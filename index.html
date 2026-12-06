@@ -1,0 +1,135 @@
+<!DOCTYPE html><html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#EC4899"><link rel="manifest" href="manifest.json"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-192.png"><title>DAILY CEKLIS INVICTA</title>
+<style>
+:root{--bg:#FFF0F6;--bg2:#FFF8F3;--card:#fff;--ink:#3B0A24;--mut:#7A3E5C;--bd:#FBCFE8;--p:#EC4899;--pd:#BE185D;--r:#FB7185}
+[data-t=d]{--bg:#1f0f1a;--bg2:#2a1422;--card:#331a29;--ink:#ffe9f3;--mut:#f0bcd4;--bd:#5c2a45;--pd:#f9a8d4}
+*{box-sizing:border-box}body{margin:0;font:15px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif;background:linear-gradient(var(--bg),var(--bg2));background-attachment:fixed;color:var(--ink);min-height:100vh}
+button,input,select,textarea{font:inherit;color:inherit}input,select,textarea{width:100%;padding:.45rem .6rem;border:1px solid var(--bd);border-radius:.7rem;background:var(--card)}
+label{display:block;margin:.5rem 0;font-size:.85rem;color:var(--mut)}label.i{display:flex;gap:.4rem;align-items:center}label.i input{width:auto}
+nav{position:sticky;top:0;z-index:5;display:flex;flex-wrap:wrap;gap:.5rem;align-items:center;padding:.6rem 1rem;background:var(--card);border-bottom:1px solid var(--bd)}
+nav h1{font-size:1.05rem;margin:0;letter-spacing:.02em;margin-right:auto}nav input[type=date]{width:auto}
+.b{border:0;border-radius:.75rem;padding:.42rem .8rem;background:#BE185D;color:#fff;cursor:pointer}.b.g{background:var(--bg);color:var(--ink);border:1px solid var(--bd)}.b:focus-visible,.ck:focus-visible{outline:3px solid var(--r);outline-offset:2px}
+main{max-width:1100px;margin:auto;padding:1rem;display:grid;gap:1rem}.c{background:var(--card);border:1px solid var(--bd);border-radius:1rem;padding:1rem}.c h2{margin:0 0 .5rem;font-size:1rem}
+.g3{display:grid;gap:1rem;grid-template-columns:repeat(auto-fit,minmax(270px,1fr))}.hero{text-align:center;padding:.3rem 0}.hero q{font-size:1.25rem;font-weight:650;color:var(--pd);quotes:none}
+.wk{display:flex;gap:.25rem}.wk button{width:2rem;height:2rem;border-radius:50%;border:1px solid var(--bd);background:var(--card);cursor:pointer}.wk .on{background:var(--p);color:#fff;border-color:var(--p)}
+.row{display:flex;gap:.6rem;align-items:center;padding:.5rem .6rem;border-radius:.8rem;border:1px solid transparent}.row:hover{background:var(--bg)}.row.now{border-color:var(--r);background:var(--bg)}
+.hd{cursor:grab;color:var(--mut)}.tm{font-variant-numeric:tabular-nums;color:var(--pd)}ul{list-style:none;margin:0;padding:0}
+.ck{flex:none;width:26px;height:26px;border-radius:9px;border:2px solid var(--p);background:none;cursor:pointer;transition:transform .2s,background .2s}.dn .ck{background:var(--p);color:#fff;transform:scale(1.12)}.dn .tt span{text-decoration:line-through;opacity:.55}
+.tt{flex:1}.bd{font-size:.72rem;font-style:normal;padding:.08rem .55rem;border-radius:99px;margin-left:.4rem;border:1px solid var(--bd);white-space:nowrap}.p0{background:#ffe4e6;color:#9f1239}.p1{background:#fce7f3;color:#831843}.p2{background:#ffedd5;color:#7c2d12}
+.ac button{border:0;background:none;cursor:pointer;opacity:.7;font-size:1rem}.ac button:hover{opacity:1}
+.chips button{border:1px solid var(--bd);background:var(--card);border-radius:99px;padding:.2rem .7rem;margin:0 .2rem .3rem 0;cursor:pointer}.chips .on{background:var(--p);color:#fff;border-color:var(--p)}
+.bars{display:flex;gap:4px;align-items:flex-end;height:44px}.bars i{flex:1;background:var(--p);border-radius:4px 4px 0 0;min-height:3px}
+.pt{font-size:2.6rem;font-weight:700;text-align:center;font-variant-numeric:tabular-nums}.ban{background:#ffe4ec;color:#831843;border-radius:.8rem;padding:.6rem 1rem;display:flex;gap:.5rem;align-items:center;flex-wrap:wrap}
+table{width:100%;border-collapse:collapse;font-size:.85rem}td{padding:.25rem;text-align:center;border-bottom:1px solid var(--bd)}td:first-child{text-align:left}.hc.on{background:var(--p)}
+.mood button{font-size:1.5rem;background:none;border:2px solid transparent;border-radius:50%;cursor:pointer}.mood .on{border-color:var(--r)}
+dialog{border:1px solid var(--bd);border-radius:1rem;background:var(--card);color:var(--ink);width:min(480px,94vw);max-height:90vh}dialog::backdrop{background:#0008}
+.lk{position:fixed;inset:0;z-index:50;background:var(--bg);display:grid;place-items:center}.lk[hidden]{display:none}
+footer{text-align:center;color:var(--mut);padding:1rem 1rem 2rem;font-style:italic}.sm{font-size:.8rem;color:var(--mut)}#ss{font-size:.78rem;color:var(--mut)}
+@media print{nav,.np,.ac,.hd,footer{display:none!important}body{background:#fff;color:#000}.c{border:1px solid #bbb;break-inside:avoid}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style></head><body><div id="lock" class="lk" hidden></div><div id="app"></div><dialog id="dlg"></dialog>
+<script>
+const $=s=>document.querySelector(s),H=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const fmt=d=>d.toLocaleDateString('sv-SE'),P=s=>new Date(s+'T00:00:00'),today=()=>fmt(new Date()),nowT=()=>new Date().toTimeString().slice(0,5);
+const add=(s,n)=>{const d=P(s);d.setDate(d.getDate()+n);return fmt(d)};
+const CATS=['Ibadah','Kerja/Sekolah','Kesehatan','Belajar','Pribadi'],PRI=['Tinggi','Sedang','Rendah'],DAYS=['Sen','Sel','Rab','Kam','Jum','Sab','Min'],DN=[1,2,3,4,5,6,0];
+const D=[['02:00','Bangun, mandi + wudhu, shalat tahajud',0,0],['04:00','Waktunya shalat subuh',0,0],['04:15','Sedekah Subuh agar rezeki lancar',0,1],['04:30',"Dzikir pagi & baca Al-Qur'an",0,0],['05:00','To do list / Planner',4,0],['05:15','Stretching / lari pagi',2,1],['06:00','Sarapan sehat dan bergizi (boleh skip)',2,2],['06:15','Persiapan agenda dunia',4,1],['07:00','Agenda dunia (sekolah/kerja/beberes)',1,0],['08:30','Mengusahakan sholat duha',0,1],['12:37','Shalat dzuhur',0,0],['13:00','Istirahat sebentar / aktivitas lagi',2,1],['15:00','Pulang sekolah / kerja (tanpa nongkrong)',4,0],['15:30','Sholat asar',0,0],['16:00','Dzikir petang + Tadarus minimal 1 halaman',0,0],['16:20','Olahraga 30 menit',2,1],['16:50','Mandi agar badan segar',2,2],['18:00','Shalat maghrib + Tadarus minimal 1 halaman',0,0],['18:30','Quality time bersama keluarga',4,1],['19:00',"Shalat isya'",0,0],['19:30','Belajar materi besok',3,0],['21:30','Shalat hajat + Al-Mulk',0,0],['21:50','Refleksi harian',4,0]];
+const HB=[['Tahajud 02.00',['t1']],['Tadarus 2x sehari',['t15','t18']],['Olahraga',['t16']],['Tanpa nongkrong',['t13']],['Belajar malam',['t21']]],DETOX=['Tanpa scroll medsos berlebih','Tidur tepat waktu','Tanpa nongkrong','Layar mati sebelum 22.00'];
+
+/* Lapisan penyimpanan: UI hanya bicara ke StorageService, adapter bisa diganti (Sheets, Firebase, Supabase). */
+class SheetsAdapter{constructor(u,t){this.u=u;this.t=t}
+ async pull(){const r=await fetch(this.u+'?token='+encodeURIComponent(this.t)),j=await r.json();if(j.error)throw Error(j.error);return j.data}
+ async push(state,rows){const r=await fetch(this.u,{method:'POST',headers:{'Content-Type':'text/plain'},body:JSON.stringify({token:this.t,state,rows})}),j=await r.json();if(j.error)throw Error(j.error)}}
+class StorageService{constructor(k){this.k=k;this.t1=0;this.t2=0}
+ load(){try{return JSON.parse(localStorage.getItem(this.k))}catch{return null}}
+ save(s){try{localStorage.setItem(this.k,JSON.stringify(s))}catch{}}
+ adapter(s){return s.set.url&&s.set.tok?new SheetsAdapter(s.set.url,s.set.tok):null}}
+const store=new StorageService('invicta.v1');
+let S=store.load()||{ts:0,set:{},tpl:D.map((x,i)=>({id:'t'+(i+1),time:x[0],title:x[1],cat:CATS[x[2]],pri:PRI[x[3]],rec:{t:'daily'}})),logs:{}};
+let cd=today(),F={c:'Semua',s:'Semua'},pm={mode:'Fokus',left:1500,end:0,run:false},unlocked=false,notified={};
+const L=d=>S.logs[d]??={done:{},notes:{},pin:[],ref:{good:'',fix:'',g:['','',''],detox:[0,0,0,0],mood:0}};
+const ss=m=>{const e=$('#ss');if(e)e.textContent=m};
+function sv(){S.ts=Date.now();ss('Menyimpan…');clearTimeout(store.t1);store.t1=setTimeout(()=>{store.save(S);ss('Tersimpan di perangkat')},500);
+ if(S.set.auto&&store.adapter(S)){clearTimeout(store.t2);store.t2=setTimeout(push,4000)}}
+function tasksFor(d){const o=P(d),w=o.getDay(),m=o.getDate();return S.tpl.filter(t=>{const r=t.rec;return r.t=='daily'||(r.t=='weekly'&&r.days.includes(w))||(r.t=='monthly'&&r.day==m)||(r.t=='once'&&r.date==d)})}
+const pct=d=>{const t=tasksFor(d);return t.length?t.filter(x=>S.logs[d]?.done[x.id]).length/t.length:0};
+function streak(){let d=today(),n=0;if(pct(d)<.8)d=add(d,-1);while(pct(d)>=.8&&n<999){n++;d=add(d,-1)}return n}
+const opt=(a,v)=>a.map(x=>`<option ${x==v?'selected':''}>${x}</option>`).join('');
+const mm=s=>String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0');
+
+function render(){
+ const tk=tasksFor(cd),l=L(cd),p=pct(cd),k=(P(cd).getDay()+6)%7,wk=[...Array(7)].map((_,i)=>add(cd,i-k)),
+  vis=tk.filter(t=>(F.c=='Semua'||t.cat==F.c)&&(F.s=='Semua'||(F.s=='Selesai')==!!l.done[t.id])),y=add(today(),-1);
+ let cur='';if(cd==today())tk.forEach(t=>{if(t.time<=nowT())cur=t.id});
+ const carry=cd==today()?S.tpl.filter(t=>t.rec.t=='once'&&t.rec.date==y&&!S.logs[y]?.done[t.id]):[];
+ const row=t=>{const dn=l.done[t.id],n=l.notes[t.id];return `<li class="row ${dn?'dn':''} ${t.id==cur?'now':''}" draggable="true" data-id="${t.id}"><span class="hd np" title="Geser untuk mengurutkan">⠿</span><b class="tm">${t.time}</b><button class="ck" aria-pressed="${!!dn}" aria-label="Selesai: ${H(t.title)}" onclick="tg('${t.id}')">${dn?'✓':''}</button><div class="tt"><span>${H(t.title)}</span><i class="bd">${t.cat}</i><i class="bd p${PRI.indexOf(t.pri)}">${t.pri}</i>${n&&(n.n||n.pg||n.url)?' <i title="Ada catatan">📎</i>':''}${t.id==cur?' <i class="bd" style="border-color:var(--r)">sekarang</i>':''}</div><div class="ac np"><button title="Prioritas" onclick="pn('${t.id}')">${l.pin.includes(t.id)?'★':'☆'}</button><button title="Catatan" onclick="dt('${t.id}')">📝</button><button title="Edit" onclick="ed('${t.id}')">✎</button><button title="Hapus" onclick="rm('${t.id}')">🗑</button></div></li>`};
+ const r=l.ref,C=251.3;
+ $('#app').innerHTML=`<nav><h1>✅ DAILY CEKLIS INVICTA</h1>
+ <button class="b g" onclick="go(-1)">‹</button><button class="b g" onclick="cd=today();render()">Hari ini</button><button class="b g" onclick="go(1)">›</button><input type="date" value="${cd}" aria-label="Arsip tanggal" onchange="cd=this.value||today();render()">
+ <div class="wk np">${wk.map((d,i)=>`<button class="${d==cd?'on':''}" title="${d}" onclick="cd='${d}';render()">${'MTWTFSS'[i]}</button>`).join('')}</div>
+ <button class="b g" title="Mode gelap" onclick="dk()">◐</button><button class="b g" title="Kunci PIN" onclick="lk()">🔒</button><button class="b g" title="Sinkron &amp; backup" onclick="cfg()">⚙ Sheet &amp; Backup</button><span id="ss"></span></nav>
+ <main><div class="hero"><q>Discipline today, Jannah tomorrow</q><div class="sm">${new Date(P(cd)).toLocaleDateString('id-ID',{weekday:'long',day:'numeric',month:'long',year:'numeric'})}</div></div>
+ ${carry.length?`<div class="ban np">Ada ${carry.length} tugas sekali-saja kemarin yang belum selesai.<button class="b" onclick="co()">Pindahkan ke hari ini</button></div>`:''}
+ <div class="g3"><section class="c"><h2>Prioritas (maks. 3)</h2>${l.pin.length?l.pin.map(id=>{const t=S.tpl.find(x=>x.id==id);return t?`<div class="row ${l.done[id]?'dn':''}"><button class="ck" onclick="tg('${id}')">${l.done[id]?'✓':''}</button><div class="tt"><span>${H(t.title)}</span></div><span class="tm">${t.time}</span></div>`:''}).join(''):'<p class="sm">Tekan ☆ pada tugas untuk menyematkannya di sini.</p>'}</section>
+ <section class="c np"><h2>Pomodoro · ${pm.mode}</h2><div class="pt" id="pt">${mm(pm.left)}</div><div style="display:flex;gap:.4rem;justify-content:center;flex-wrap:wrap"><button class="b" id="pb" onclick="ps()">${pm.run?'Jeda':'Mulai'}</button><button class="b g" onclick="pset('Fokus',25)">Fokus 25</button><button class="b g" onclick="pset('Istirahat',5)">Istirahat 5</button><button class="b g" onclick="pset('Custom',+prompt('Menit',15)||15)">Custom</button></div></section>
+ <section class="c"><h2>Progres &amp; streak</h2><div style="display:flex;gap:1rem;align-items:center"><svg width="96" height="96" viewBox="0 0 96 96" role="img" aria-label="${Math.round(p*100)} persen"><circle cx="48" cy="48" r="40" fill="none" stroke="var(--bd)" stroke-width="10"/><circle cx="48" cy="48" r="40" fill="none" stroke="var(--p)" stroke-width="10" stroke-linecap="round" stroke-dasharray="${p*C} ${C}" transform="rotate(-90 48 48)" style="transition:stroke-dasharray .5s"/><text x="48" y="54" text-anchor="middle" font-size="20" font-weight="700" fill="var(--ink)">${Math.round(p*100)}%</text></svg><div><b style="font-size:1.4rem">🔥 ${streak()}</b> hari<div class="sm">streak (capaian ≥80%)</div></div></div><div class="bars" style="margin-top:.6rem">${[6,5,4,3,2,1,0].map(i=>`<i title="${add(cd,-i)}" style="height:${Math.max(3,pct(add(cd,-i))*44)}px"></i>`).join('')}</div></section></div>
+ <section class="c"><h2>Timeline hari ini</h2><div class="chips np">${['Semua',...CATS].map(c=>`<button class="${F.c==c?'on':''}" onclick="F.c='${c}';render()">${c}</button>`).join('')}<span class="sm"> | </span>${['Semua','Belum Selesai','Selesai'].map(c=>`<button class="${F.s==c?'on':''}" onclick="F.s='${c}';render()">${c}</button>`).join('')}<button class="b" onclick="ed()">+ Tugas</button></div><ul id="list">${vis.map(row).join('')||'<p class="sm">Tidak ada tugas pada filter ini.</p>'}</ul></section>
+ <div class="g3"><section class="c"><h2>Habit mingguan</h2><table><tr><td></td>${'MTWTFSS'.split('').map(x=>`<td>${x}</td>`).join('')}</tr>${HB.map(([n,ids])=>`<tr><td>${n}</td>${wk.map(d=>`<td class="hc ${ids.every(i=>S.logs[d]?.done[i])?'on':''}"></td>`).join('')}</tr>`).join('')}</table><p class="sm">Terisi otomatis dari centang tugas terkait.</p></section>
+ <section class="c"><h2>Refleksi 21:50 &amp; detox</h2><label>Yang berjalan baik<textarea rows="2" oninput="L(cd).ref.good=this.value;sv()">${H(r.good)}</textarea></label><label>Yang perlu diperbaiki<textarea rows="2" oninput="L(cd).ref.fix=this.value;sv()">${H(r.fix)}</textarea></label>${[0,1,2].map(i=>`<input style="margin-bottom:.3rem" placeholder="Syukur ${i+1}" value="${H(r.g[i])}" oninput="L(cd).ref.g[${i}]=this.value;sv()">`).join('')}${DETOX.map((x,i)=>`<label class="i"><input type="checkbox" ${r.detox[i]?'checked':''} onchange="L(cd).ref.detox[${i}]=+this.checked;sv()">${x}</label>`).join('')}<div class="mood">${['😞','🙁','😐','🙂','😄'].map((e,i)=>`<button class="${r.mood==i+1?'on':''}" aria-label="Mood ${i+1}" onclick="L(cd).ref.mood=${i+1};sv();render()">${e}</button>`).join('')}</div></section></div></main>
+ <footer>Small steps every day, lead to big changes one day</footer>`}
+
+function go(n){cd=add(cd,n);render()}
+function tg(id){const l=L(cd);l.done[id]?delete l.done[id]:l.done[id]=1;sv();render()}
+function pn(id){const l=L(cd),i=l.pin.indexOf(id);if(i>=0)l.pin.splice(i,1);else if(l.pin.length<3)l.pin.push(id);else return ss('Maksimal 3 prioritas');sv();render()}
+function rm(id){if(confirm('Hapus tugas dari jadwal berikutnya')){S.tpl=S.tpl.filter(t=>t.id!=id);sv();render()}}
+function co(){const y=add(today(),-1);S.tpl.forEach(t=>{if(t.rec.t=='once'&&t.rec.date==y&&!S.logs[y]?.done[t.id])t.rec.date=today()});sv();render()}
+function dlg(h){$('#dlg').innerHTML=h+'<p><button class="b g" onclick="$(\'#dlg\').close()">Tutup</button></p>';$('#dlg').showModal()}
+function ed(id){const t=id?S.tpl.find(x=>x.id==id):{time:'08:00',title:'',cat:'Pribadi',pri:'Sedang',rec:{t:'daily',days:[],day:1,date:cd}},r=t.rec;
+ dlg(`<h3>${id?'Edit':'Tambah'} tugas</h3><label>Jam<input type="time" id="f1" value="${t.time}"></label><label>Judul<input id="f2" value="${H(t.title)}"></label><label>Kategori<select id="f3">${opt(CATS,t.cat)}</select></label><label>Prioritas<select id="f4">${opt(PRI,t.pri)}</select></label>
+ <label>Pengulangan<select id="f5">${[['daily','Harian'],['weekly','Mingguan'],['monthly','Bulanan'],['once','Sekali saja']].map(([v,n])=>`<option value="${v}" ${v==r.t?'selected':''}>${n}</option>`).join('')}</select></label>
+ <div>${DAYS.map((n,i)=>`<label class="i" style="display:inline-flex;margin-right:.4rem"><input type="checkbox" class="fd" value="${DN[i]}" ${(r.days||[]).includes(DN[i])?'checked':''}>${n}</label>`).join('')}</div>
+ <label>Tanggal bulanan<input type="number" id="f6" min="1" max="31" value="${r.day||1}"></label><label>Tanggal (sekali saja)<input type="date" id="f7" value="${r.date||cd}"></label><button class="b" onclick="svt('${id||''}')">Simpan</button>`)}
+function svt(id){const v=n=>$('#'+n).value,t=id?S.tpl.find(x=>x.id==id):{id:'x'+Date.now()};if(!v('f2').trim())return;
+ Object.assign(t,{time:v('f1'),title:v('f2').trim(),cat:v('f3'),pri:v('f4'),rec:{t:v('f5'),days:[...document.querySelectorAll('.fd:checked')].map(c=>+c.value),day:+v('f6'),date:v('f7')}});
+ if(!id){S.tpl.push(t);S.tpl.sort((a,b)=>a.time<b.time?-1:1)}sv();$('#dlg').close();render()}
+function dt(id){const t=S.tpl.find(x=>x.id==id),n=L(cd).notes[id]||{};dlg(`<h3>${H(t.title)}</h3><label>Catatan / kendala<textarea id="n1" rows="3">${H(n.n)}</textarea></label><label>Halaman tadarus / durasi (menit)<input id="n2" type="number" value="${n.pg||''}"></label><label>Tautan bukti<input id="n3" type="url" value="${H(n.url)}"></label><button class="b" onclick="L(cd).notes['${id}']={n:$('#n1').value,pg:$('#n2').value,url:$('#n3').value};sv();$('#dlg').close();render()">Simpan catatan</button>`)}
+
+/* Pomodoro berbasis selisih Date.now() */
+function pset(m,min){pm={mode:m,left:min*60,end:0,run:false};render()}
+function ps(){if(pm.run){pm.left=Math.max(0,Math.round((pm.end-Date.now())/1000));pm.run=false}else{pm.end=Date.now()+pm.left*1000;pm.run=true}tick()}
+function tick(){if(pm.run){pm.left=Math.max(0,Math.round((pm.end-Date.now())/1000));if(!pm.left){pm.run=false;chime();ntf('Pomodoro selesai','Waktunya ganti ritme')}}const e=$('#pt');if(e){e.textContent=mm(pm.left);$('#pb').textContent=pm.run?'Jeda':'Mulai'}}
+setInterval(tick,500);
+function chime(){try{const c=new AudioContext();[660,880].forEach((f,i)=>{const o=c.createOscillator(),g=c.createGain(),t=c.currentTime+i*.3;o.frequency.value=f;o.connect(g);g.connect(c.destination);g.gain.setValueAtTime(.15,t);g.gain.exponentialRampToValueAtTime(.001,t+.6);o.start(t);o.stop(t+.7)})}catch{}}
+function ntf(a,b){try{if(Notification.permission=='granted')new Notification(a,{body:b})}catch{}}
+setInterval(()=>{const d=today(),n=nowT();tasksFor(d).forEach(t=>{if(t.time==n&&!S.logs[d]?.done[t.id]&&!notified[d+t.id]){notified[d+t.id]=1;ntf(t.time+' '+t.title,'Belum dicentang');chime()}});if(cd==d&&!$('#dlg').open&&!document.activeElement?.matches('textarea,input'))render()},30000);
+
+/* Tema, PIN, backup */
+function dk(){S.set.dark=!S.set.dark;document.documentElement.dataset.t=S.set.dark?'d':'';sv()}
+async function sha(s){return[...new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(s)))].map(b=>b.toString(16).padStart(2,'0')).join('')}
+function lk(){if(!S.set.pin){cfg();return}showLock()}
+function showLock(){const e=$('#lock');e.hidden=false;e.innerHTML='<div class="c"><h2>INVICTA terkunci</h2><input id="lp" type="password" inputmode="numeric" maxlength="6" placeholder="PIN" onkeydown="if(event.key==\'Enter\')unl()"><p><button class="b" onclick="unl()">Buka</button> <span id="le"></span></p></div>';$('#lp').focus()}
+async function unl(){if(await sha($('#lp').value)==S.set.pin){$('#lock').hidden=true;$('#lock').innerHTML=''}else $('#le').textContent='PIN salah'}
+async function setPin(){const v=$('#pin').value;if(!/^\d{4,6}$/.test(v))return alert('PIN harus 4 sampai 6 digit');S.set.pin=await sha(v);sv();alert('PIN tersimpan')}
+const q=v=>'"'+String(v??'').replace(/"/g,'""')+'"';
+function rows(){return Object.keys(S.logs).sort().slice(-90).flatMap(d=>tasksFor(d).map(t=>{const n=S.logs[d].notes[t.id]||{};return[d,t.time,t.title,t.cat,t.pri,S.logs[d].done[t.id]?'Ya':'Belum',[n.n,n.pg,n.url].filter(Boolean).join(' | ')]}))}
+function dl(name,txt,type){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([txt],{type}));a.download=name;a.click()}
+const exJ=()=>dl('invicta-backup-'+today()+'.json',JSON.stringify({tpl:S.tpl,logs:S.logs,ts:S.ts}),'application/json');
+const exC=()=>dl('invicta-rekap-'+today()+'.csv','\ufeff'+[['Tanggal','Jam','Tugas','Kategori','Prioritas','Selesai','Catatan'],...rows()].map(r=>r.map(q).join(',')).join('\r\n'),'text/csv;charset=utf-8');
+function imJ(f){const r=new FileReader();r.onload=()=>{try{const j=JSON.parse(r.result);if(!j.tpl||!j.logs)throw 0;S.tpl=j.tpl;S.logs=j.logs;sv();$('#dlg').close();render()}catch{alert('File bukan backup INVICTA')}};r.readAsText(f)}
+
+/* Sinkron Google Sheets */
+async function push(){const a=store.adapter(S);if(!a)return ss('Isi URL dan token dulu');try{ss('Mengirim ke Sheet…');await a.push({tpl:S.tpl,logs:S.logs,ts:S.ts},rows());ss('Sinkron ✓ '+nowT())}catch(e){ss('Gagal kirim: '+e.message)}}
+async function pull(force){const a=store.adapter(S);if(!a)return;try{const r=await a.pull();if(r&&(force||r.ts>(S.ts||0))){S.tpl=r.tpl;S.logs=r.logs;S.ts=r.ts;store.save(S);render();ss('Data dari Sheet dimuat')}else ss('Sudah terbaru')}catch(e){ss('Gagal ambil: '+e.message)}}
+function cfg(){const s=S.set;dlg(`<h3>Google Sheets</h3><p class="sm">Tempel Code.gs ke Apps Script spreadsheet, deploy sebagai Web App (akses: Anyone), lalu salin URL /exec ke sini.</p><label>URL Web App<input id="s1" value="${H(s.url)}" placeholder="https://script.google.com/macros/s/.../exec"></label><label>Token (sama dengan TOKEN di Code.gs)<input id="s2" value="${H(s.tok)}"></label><label class="i"><input type="checkbox" id="s3" ${s.auto?'checked':''}>Kirim otomatis setelah ada perubahan</label>
+ <p><button class="b" onclick="S.set.url=$('#s1').value.trim();S.set.tok=$('#s2').value.trim();S.set.auto=$('#s3').checked;sv();push()">Simpan &amp; kirim</button> <button class="b g" onclick="S.set.url=$('#s1').value.trim();S.set.tok=$('#s2').value.trim();pull(true)">Ambil dari Sheet</button></p>
+ <h3>PIN &amp; notifikasi</h3><input id="pin" type="password" inputmode="numeric" maxlength="6" placeholder="PIN 4-6 digit"><p><button class="b" onclick="setPin()">Simpan PIN</button> <button class="b g" onclick="delete S.set.pin;sv()">Hapus PIN</button> <button class="b g" onclick="Notification.requestPermission()">Izinkan notifikasi</button></p>
+ <h3>Backup</h3><p><button class="b g" onclick="exJ()">Export JSON</button> <button class="b g" onclick="exC()">Export CSV</button> <button class="b g" onclick="window.print()">Cetak / PDF</button> <label class="b g" style="display:inline-block;margin:0">Import JSON<input type="file" accept=".json" hidden onchange="imJ(this.files[0])"></label></p>`)}
+
+/* Drag & drop urutan */
+let dg;document.addEventListener('dragstart',e=>{dg=e.target.closest?.('.row')?.dataset.id});
+document.addEventListener('dragover',e=>{if(dg)e.preventDefault()});
+document.addEventListener('drop',e=>{const o=e.target.closest?.('.row')?.dataset.id;if(!dg||!o||o==dg)return;const a=S.tpl.findIndex(t=>t.id==dg),[m]=S.tpl.splice(a,1);S.tpl.splice(S.tpl.findIndex(t=>t.id==o),0,m);dg=0;sv();render()});
+
+if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
+
+document.documentElement.dataset.t=S.set.dark?'d':'';if(S.set.pin)showLock();render();pull();
+</script></body></html>
